@@ -26,6 +26,14 @@ OpenAPI refleja formas de respuestas y restricciones principales. Hay reglas que
 
 Solo las respuestas administrativas pueden contener correctIndex/explanation de desafíos. Las lecciones bloqueadas devuelven body vacío y arrays vacíos. Los DTO administrativos no se reutilizan como DTO del aprendiz. Los contratos de respuesta permiten campos adicionales cuando el código actual devuelve filas o relaciones Prisma; el port debe conservar esos campos de compatibilidad y no exponer otros datos sensibles. No usar entidad JDBC como respuesta HTTP.
 
+## Agente analista de perfiles
+
+Las rutas internas de clasificación, consulta y publicación por cursor se documentan en [perfiles-aprendiz-v1.md](perfiles-aprendiz-v1.md). No forman parte del contrato público del gateway. El evento v1 de simulación conserva su esquema; el agente registra datos insuficientes hasta disponer de los indicadores completos.
+
+## Segundo agente de refuerzo sintético
+
+El [contrato del segundo agente](refuerzo-sintetico-v1.md) describe el registro de contextos ficticios, la consulta de planes y el consumo automático de revisiones del primer agente. Se mantiene separado del contrato público del gateway.
+
 ## Consultas internas propuestas
 
 En fase 5A se implementaron el resumen de simulación y la lista administrativa de escenarios. En 5B se implementaron y probaron contenido administrativo, informe individual y consulta por lote de aprendizaje. Personas Java consume los lotes después de verificar pertenencia al líder. Los snapshots siguen pendientes de la integración de proyecciones registrada en AG-05. No forman parte del contrato público. Autenticación de servicio independiente del Bearer del usuario, acceso restringido por destino y credenciales por servicio; no confiar en cabeceras públicas. Nunca publicar `/internal` mediante el enrutamiento del frontend.

@@ -1,0 +1,109 @@
+{
+  "passed": true,
+  "overlaps": [
+    {
+      "a": "train",
+      "b": "validation",
+      "field": "users",
+      "count": 0
+    },
+    {
+      "a": "train",
+      "b": "validation",
+      "field": "simulations",
+      "count": 0
+    },
+    {
+      "a": "train",
+      "b": "validation",
+      "field": "records",
+      "count": 0
+    },
+    {
+      "a": "train",
+      "b": "test",
+      "field": "users",
+      "count": 0
+    },
+    {
+      "a": "train",
+      "b": "test",
+      "field": "simulations",
+      "count": 0
+    },
+    {
+      "a": "train",
+      "b": "test",
+      "field": "records",
+      "count": 0
+    },
+    {
+      "a": "validation",
+      "b": "test",
+      "field": "users",
+      "count": 0
+    },
+    {
+      "a": "validation",
+      "b": "test",
+      "field": "simulations",
+      "count": 0
+    },
+    {
+      "a": "validation",
+      "b": "test",
+      "field": "records",
+      "count": 0
+    }
+  ],
+  "labels": [
+    "Apto",
+    "Bloqueo_Cognitivo",
+    "Exceso_Confianza"
+  ],
+  "confusion_matrix": [
+    [
+      9747,
+      39,
+      9
+    ],
+    [
+      45,
+      4741,
+      2
+    ],
+    [
+      20,
+      0,
+      4720
+    ]
+  ],
+  "metrics": [
+    {
+      "label": "Apto",
+      "precision": 0.9933754586220954,
+      "recall": 0.9950995405819295,
+      "f1": 0.9942367521803438
+    },
+    {
+      "label": "Bloqueo_Cognitivo",
+      "precision": 0.9918410041841004,
+      "recall": 0.9901837928153717,
+      "f1": 0.9910117056856186
+    },
+    {
+      "label": "Exceso_Confianza",
+      "precision": 0.9976749101669837,
+      "recall": 0.9957805907172996,
+      "f1": 0.996726850385387
+    }
+  ],
+  "accuracy": 0.9940485431868757,
+  "originals_unchanged": true,
+  "hashes": {
+    "evaluacion/perfil_aprendiz.model": "5f6571cb218a405e6b3ce4ea0ee634fbd2de043fd115c6723bbf96cf6e755a82",
+    "EntrenarAgentes.java": "88e6b5ce58d5ab57f3ca3310e01115fd2460c7863be40c1335e868eb74d8817c",
+    "preparar.cjs": "b2ec2400e995aee447c4ba37e1f8b8eca678ec07ec156b3c3a742eef931300bf",
+    "evaluacion/cabecera.arff": "fa21a8f9d9980ed82f654ff225248c9070c4754a52ce587fae7213d4920d00cc"
+  }
+}

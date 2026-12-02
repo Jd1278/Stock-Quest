@@ -1,0 +1,956 @@
+{
+  "schemaVersion": 1,
+  "id": "stockquest-refuerzo-sintetico-v1",
+  "version": "1.0.1",
+  "date": "2026-12-01",
+  "language": "es",
+  "purpose": "Ejercicio pedagógico de dos agentes con aprendices, indicadores, informes y resultados sintéticos.",
+  "syntheticOnly": true,
+  "implementationStatus": "catalogo_integrado_en_planificador_sintetico",
+  "source": {
+    "file": "content/stockquest.json",
+    "version": 1,
+    "sha256": "920f04d57ce3504bd12d18030ddc5d4f704cb8c50d1077c013a8a2542cc0605d"
+  },
+  "inputContract": {
+    "reportStatus": "CLASIFICADO",
+    "profileField": "profile",
+    "indicatorField": "indicators",
+    "profiles": [
+      "Apto",
+      "Bloqueo_Cognitivo",
+      "Exceso_Confianza"
+    ],
+    "incompleteReportAction": "PENDIENTE_INFORMACION_sin_plan_correctivo",
+    "syntheticProvenance": "El informe v1 no incluye bandera synthetic. El futuro planificador debe exigir procedencia de fixtures o un sobre synthetic=true verificado; no inferirla del nombre del modelo.",
+    "neverInfer": [
+      "No atribuir una dificultad temática únicamente al perfil.",
+      "No interpretar puntuaciones Weka como certeza calibrada.",
+      "No convertir resultados de los escenarios de 7/10 días a indicadores de entrenamiento de 14 días sin un adaptador explícito."
+    ]
+  },
+  "lessons": [
+    {
+      "id": "refuerzo-inventarios",
+      "type": "microleccion",
+      "title": "El inventario tiene una misión",
+      "topic": "Fundamentos de inventarios",
+      "availability": "contenido_en_repositorio_no_verificado_en_base",
+      "source": {
+        "file": "content/stockquest.json",
+        "pointer": "/lessons/0",
+        "moduleTitle": "Fundamentos de inventarios",
+        "lessonTitle": "El inventario tiene una misión"
+      },
+      "selection": "reglas_o_plantilla",
+      "objective": "Calcular la demanda que debe cubrirse durante la entrega.",
+      "profiles": [
+        "Apto",
+        "Bloqueo_Cognitivo",
+        "Exceso_Confianza"
+      ],
+      "difficulty": "introductoria",
+      "estimatedMinutes": {
+        "reading": 5,
+        "guidedPractice": 4,
+        "reassessment": 3,
+        "total": 12,
+        "basis": "estimacion_didactica_no_observacion"
+      },
+      "prerequisites": {
+        "policy": "respetar_desbloqueo_secuencial_existente",
+        "previousLessonRefs": [],
+        "onUnavailable": "marcar_PENDIENTE_PRERREQUISITOS_y_listar_faltantes_sin_omitir_bloqueo"
+      },
+      "practice": {
+        "availability": "actividad_nueva_definida_en_catalogo_no_integrada_en_UI",
+        "instructions": [
+          "Leer la microlección y resolver su pregunta original.",
+          "Explicar los datos y el procedimiento; consultar la explicación tras responder.",
+          "Resolver la variante de reevaluación sin mostrar antes la respuesta."
+        ],
+        "originalQuestionRef": "/lessons/0/question",
+        "originalAnswerRef": "/lessons/0/correct"
+      },
+      "reassessment": {
+        "id": "reevaluacion-inventarios-v1",
+        "synthetic": true,
+        "question": "Una bodega demanda 12 unidades al día y recibe un pedido después de 4 días. Sin protección adicional, ¿cuántas unidades debe cubrir?",
+        "options": [
+          "16 unidades",
+          "48 unidades",
+          "36 unidades"
+        ],
+        "correctIndex": 1,
+        "explanation": "12 × 4 = 48 unidades.",
+        "grading": "seleccion_unica",
+        "passRule": {
+          "correctAnswersRequired": 1,
+          "questions": 1
+        },
+        "observationCriterion": "Identificar demanda diaria y plazo, multiplicarlos y expresar el resultado en unidades.",
+        "interpretation": "Comprueba este ejercicio; no acredita dominio, cambio de perfil ni eficacia del refuerzo.",
+        "afterFailure": "mostrar_explicacion_y_programar_otro_intento_identificado_como_repeticion"
+      },
+      "evidenceToRecord": [
+        "activityId",
+        "catalogVersion",
+        "synthetic",
+        "answerIndex",
+        "correct",
+        "attemptNumber",
+        "completedAt"
+      ],
+      "explanationAssessment": "El criterio explicativo es orientativo; no se califica automáticamente texto libre en esta versión."
+    },
+    {
+      "id": "refuerzo-recepcion",
+      "type": "microleccion",
+      "title": "Una recepción bien hecha",
+      "topic": "Control de mercancías",
+      "availability": "contenido_en_repositorio_no_verificado_en_base",
+      "source": {
+        "file": "content/stockquest.json",
+        "pointer": "/lessons/1",
+        "moduleTitle": "Control de mercancías",
+        "lessonTitle": "Una recepción bien hecha"
+      },
+      "selection": "solo_evidencia_temática_explicita_o_seleccion_manual",
+      "objective": "Identificar diferencias entre documentos y recepción física.",
+      "profiles": [
+        "Apto",
+        "Bloqueo_Cognitivo",
+        "Exceso_Confianza"
+      ],
+      "difficulty": "introductoria",
+      "estimatedMinutes": {
+        "reading": 5,
+        "guidedPractice": 4,
+        "reassessment": 3,
+        "total": 12,
+        "basis": "estimacion_didactica_no_observacion"
+      },
+      "prerequisites": {
+        "policy": "respetar_desbloqueo_secuencial_existente",
+        "previousLessonRefs": [
+          "refuerzo-inventarios"
+        ],
+        "onUnavailable": "marcar_PENDIENTE_PRERREQUISITOS_y_listar_faltantes_sin_omitir_bloqueo"
+      },
+      "practice": {
+        "availability": "actividad_nueva_definida_en_catalogo_no_integrada_en_UI",
+        "instructions": [
+          "Leer la microlección y resolver su pregunta original.",
+          "Explicar los datos y el procedimiento; consultar la explicación tras responder.",
+          "Resolver la variante de reevaluación sin mostrar antes la respuesta."
+        ],
+        "originalQuestionRef": "/lessons/1/question",
+        "originalAnswerRef": "/lessons/1/correct"
+      },
+      "reassessment": {
+        "id": "reevaluacion-recepcion-v1",
+        "synthetic": true,
+        "question": "El documento indica 80 unidades y el conteo físico confirma 77. ¿Qué corresponde registrar y gestionar?",
+        "options": [
+          "80 unidades para cerrar el pedido",
+          "77 recibidas y una diferencia de 3 por documentar y comunicar",
+          "77 unidades sin informar la diferencia"
+        ],
+        "correctIndex": 1,
+        "explanation": "El registro refleja las 77 recibidas; la diferencia de 3 requiere trazabilidad.",
+        "grading": "seleccion_unica",
+        "passRule": {
+          "correctAnswersRequired": 1,
+          "questions": 1
+        },
+        "observationCriterion": "Reconocer la cantidad recibida, calcular la diferencia y seleccionar su documentación.",
+        "interpretation": "Comprueba este ejercicio; no acredita dominio, cambio de perfil ni eficacia del refuerzo.",
+        "afterFailure": "mostrar_explicacion_y_programar_otro_intento_identificado_como_repeticion"
+      },
+      "evidenceToRecord": [
+        "activityId",
+        "catalogVersion",
+        "synthetic",
+        "answerIndex",
+        "correct",
+        "attemptNumber",
+        "completedAt"
+      ],
+      "explanationAssessment": "El criterio explicativo es orientativo; no se califica automáticamente texto libre en esta versión."
+    },
+    {
+      "id": "refuerzo-almacenamiento",
+      "type": "microleccion",
+      "title": "Un lugar para cada producto",
+      "topic": "Almacenamiento",
+      "availability": "contenido_en_repositorio_no_verificado_en_base",
+      "source": {
+        "file": "content/stockquest.json",
+        "pointer": "/lessons/2",
+        "moduleTitle": "Almacenamiento",
+        "lessonTitle": "Un lugar para cada producto"
+      },
+      "selection": "solo_evidencia_temática_explicita_o_seleccion_manual",
+      "objective": "Aplicar FEFO sin confundirlo con el orden de recepción.",
+      "profiles": [
+        "Apto",
+        "Bloqueo_Cognitivo",
+        "Exceso_Confianza"
+      ],
+      "difficulty": "introductoria",
+      "estimatedMinutes": {
+        "reading": 5,
+        "guidedPractice": 4,
+        "reassessment": 3,
+        "total": 12,
+        "basis": "estimacion_didactica_no_observacion"
+      },
+      "prerequisites": {
+        "policy": "respetar_desbloqueo_secuencial_existente",
+        "previousLessonRefs": [
+          "refuerzo-inventarios",
+          "refuerzo-recepcion"
+        ],
+        "onUnavailable": "marcar_PENDIENTE_PRERREQUISITOS_y_listar_faltantes_sin_omitir_bloqueo"
+      },
+      "practice": {
+        "availability": "actividad_nueva_definida_en_catalogo_no_integrada_en_UI",
+        "instructions": [
+          "Leer la microlección y resolver su pregunta original.",
+          "Explicar los datos y el procedimiento; consultar la explicación tras responder.",
+          "Resolver la variante de reevaluación sin mostrar antes la respuesta."
+        ],
+        "originalQuestionRef": "/lessons/2/question",
+        "originalAnswerRef": "/lessons/2/correct"
+      },
+      "reassessment": {
+        "id": "reevaluacion-almacenamiento-v1",
+        "synthetic": true,
+        "question": "El lote A llegó antes y vence en septiembre; el lote B llegó después y vence en agosto del mismo año. Bajo FEFO, ¿cuál sale primero?",
+        "options": [
+          "A, porque llegó primero",
+          "Cualquiera, si tienen la misma cantidad",
+          "B, porque vence antes"
+        ],
+        "correctIndex": 2,
+        "explanation": "FEFO prioriza el vencimiento: agosto precede a septiembre.",
+        "grading": "seleccion_unica",
+        "passRule": {
+          "correctAnswersRequired": 1,
+          "questions": 1
+        },
+        "observationCriterion": "Elegir el lote por fecha de vencimiento, independientemente de la llegada.",
+        "interpretation": "Comprueba este ejercicio; no acredita dominio, cambio de perfil ni eficacia del refuerzo.",
+        "afterFailure": "mostrar_explicacion_y_programar_otro_intento_identificado_como_repeticion"
+      },
+      "evidenceToRecord": [
+        "activityId",
+        "catalogVersion",
+        "synthetic",
+        "answerIndex",
+        "correct",
+        "attemptNumber",
+        "completedAt"
+      ],
+      "explanationAssessment": "El criterio explicativo es orientativo; no se califica automáticamente texto libre en esta versión."
+    },
+    {
+      "id": "refuerzo-abastecimiento",
+      "type": "microleccion",
+      "title": "Pedir a tiempo cambia el resultado",
+      "topic": "Gestión de abastecimiento",
+      "availability": "contenido_en_repositorio_no_verificado_en_base",
+      "source": {
+        "file": "content/stockquest.json",
+        "pointer": "/lessons/3",
+        "moduleTitle": "Gestión de abastecimiento",
+        "lessonTitle": "Pedir a tiempo cambia el resultado"
+      },
+      "selection": "reglas_o_plantilla",
+      "objective": "Distinguir el punto de pedido del tamaño del pedido.",
+      "profiles": [
+        "Apto",
+        "Bloqueo_Cognitivo",
+        "Exceso_Confianza"
+      ],
+      "difficulty": "introductoria",
+      "estimatedMinutes": {
+        "reading": 5,
+        "guidedPractice": 4,
+        "reassessment": 3,
+        "total": 12,
+        "basis": "estimacion_didactica_no_observacion"
+      },
+      "prerequisites": {
+        "policy": "respetar_desbloqueo_secuencial_existente",
+        "previousLessonRefs": [
+          "refuerzo-inventarios",
+          "refuerzo-recepcion",
+          "refuerzo-almacenamiento"
+        ],
+        "onUnavailable": "marcar_PENDIENTE_PRERREQUISITOS_y_listar_faltantes_sin_omitir_bloqueo"
+      },
+      "practice": {
+        "availability": "actividad_nueva_definida_en_catalogo_no_integrada_en_UI",
+        "instructions": [
+          "Leer la microlección y resolver su pregunta original.",
+          "Explicar los datos y el procedimiento; consultar la explicación tras responder.",
+          "Resolver la variante de reevaluación sin mostrar antes la respuesta."
+        ],
+        "originalQuestionRef": "/lessons/3/question",
+        "originalAnswerRef": "/lessons/3/correct"
+      },
+      "reassessment": {
+        "id": "reevaluacion-abastecimiento-v1",
+        "synthetic": true,
+        "question": "La demanda es de 18 unidades/día, el plazo de 3 días y la protección de 12 unidades. ¿Cuál es el punto de pedido sencillo?",
+        "options": [
+          "66 unidades",
+          "54 unidades",
+          "30 unidades"
+        ],
+        "correctIndex": 0,
+        "explanation": "18 × 3 + 12 = 66. Este umbral no es automáticamente la cantidad a comprar.",
+        "grading": "seleccion_unica",
+        "passRule": {
+          "correctAnswersRequired": 1,
+          "questions": 1
+        },
+        "observationCriterion": "Sumar demanda durante el plazo y protección; explicar que el resultado indica cuándo reponer.",
+        "interpretation": "Comprueba este ejercicio; no acredita dominio, cambio de perfil ni eficacia del refuerzo.",
+        "afterFailure": "mostrar_explicacion_y_programar_otro_intento_identificado_como_repeticion"
+      },
+      "evidenceToRecord": [
+        "activityId",
+        "catalogVersion",
+        "synthetic",
+        "answerIndex",
+        "correct",
+        "attemptNumber",
+        "completedAt"
+      ],
+      "explanationAssessment": "El criterio explicativo es orientativo; no se califica automáticamente texto libre en esta versión."
+    },
+    {
+      "id": "refuerzo-proteccion",
+      "type": "microleccion",
+      "title": "Un colchón frente a la incertidumbre",
+      "topic": "Stock de protección",
+      "availability": "contenido_en_repositorio_no_verificado_en_base",
+      "source": {
+        "file": "content/stockquest.json",
+        "pointer": "/lessons/4",
+        "moduleTitle": "Stock de protección",
+        "lessonTitle": "Un colchón frente a la incertidumbre"
+      },
+      "selection": "reglas_o_plantilla",
+      "objective": "Separar consumo esperado y reserva adicional.",
+      "profiles": [
+        "Apto",
+        "Bloqueo_Cognitivo",
+        "Exceso_Confianza"
+      ],
+      "difficulty": "introductoria",
+      "estimatedMinutes": {
+        "reading": 5,
+        "guidedPractice": 4,
+        "reassessment": 3,
+        "total": 12,
+        "basis": "estimacion_didactica_no_observacion"
+      },
+      "prerequisites": {
+        "policy": "respetar_desbloqueo_secuencial_existente",
+        "previousLessonRefs": [
+          "refuerzo-inventarios",
+          "refuerzo-recepcion",
+          "refuerzo-almacenamiento",
+          "refuerzo-abastecimiento"
+        ],
+        "onUnavailable": "marcar_PENDIENTE_PRERREQUISITOS_y_listar_faltantes_sin_omitir_bloqueo"
+      },
+      "practice": {
+        "availability": "actividad_nueva_definida_en_catalogo_no_integrada_en_UI",
+        "instructions": [
+          "Leer la microlección y resolver su pregunta original.",
+          "Explicar los datos y el procedimiento; consultar la explicación tras responder.",
+          "Resolver la variante de reevaluación sin mostrar antes la respuesta."
+        ],
+        "originalQuestionRef": "/lessons/4/question",
+        "originalAnswerRef": "/lessons/4/correct"
+      },
+      "reassessment": {
+        "id": "reevaluacion-proteccion-v1",
+        "synthetic": true,
+        "question": "Se esperan 45 unidades de consumo durante la entrega y se fijan 9 de protección. ¿Cuál es el umbral sencillo de reposición?",
+        "options": [
+          "45 unidades",
+          "54 unidades",
+          "9 unidades"
+        ],
+        "correctIndex": 1,
+        "explanation": "45 + 9 = 54; solo 9 corresponden a la reserva adicional.",
+        "grading": "seleccion_unica",
+        "passRule": {
+          "correctAnswersRequired": 1,
+          "questions": 1
+        },
+        "observationCriterion": "Distinguir la reserva de 9 unidades del umbral total de 54.",
+        "interpretation": "Comprueba este ejercicio; no acredita dominio, cambio de perfil ni eficacia del refuerzo.",
+        "afterFailure": "mostrar_explicacion_y_programar_otro_intento_identificado_como_repeticion"
+      },
+      "evidenceToRecord": [
+        "activityId",
+        "catalogVersion",
+        "synthetic",
+        "answerIndex",
+        "correct",
+        "attemptNumber",
+        "completedAt"
+      ],
+      "explanationAssessment": "El criterio explicativo es orientativo; no se califica automáticamente texto libre en esta versión."
+    },
+    {
+      "id": "refuerzo-costos",
+      "type": "microleccion",
+      "title": "El costo no termina en la compra",
+      "topic": "Costos de inventario",
+      "availability": "contenido_en_repositorio_no_verificado_en_base",
+      "source": {
+        "file": "content/stockquest.json",
+        "pointer": "/lessons/5",
+        "moduleTitle": "Costos de inventario",
+        "lessonTitle": "El costo no termina en la compra"
+      },
+      "selection": "reglas_o_plantilla",
+      "objective": "Calcular almacenamiento y reconocer su efecto en el costo total.",
+      "profiles": [
+        "Apto",
+        "Bloqueo_Cognitivo",
+        "Exceso_Confianza"
+      ],
+      "difficulty": "introductoria",
+      "estimatedMinutes": {
+        "reading": 5,
+        "guidedPractice": 4,
+        "reassessment": 3,
+        "total": 12,
+        "basis": "estimacion_didactica_no_observacion"
+      },
+      "prerequisites": {
+        "policy": "respetar_desbloqueo_secuencial_existente",
+        "previousLessonRefs": [
+          "refuerzo-inventarios",
+          "refuerzo-recepcion",
+          "refuerzo-almacenamiento",
+          "refuerzo-abastecimiento",
+          "refuerzo-proteccion"
+        ],
+        "onUnavailable": "marcar_PENDIENTE_PRERREQUISITOS_y_listar_faltantes_sin_omitir_bloqueo"
+      },
+      "practice": {
+        "availability": "actividad_nueva_definida_en_catalogo_no_integrada_en_UI",
+        "instructions": [
+          "Leer la microlección y resolver su pregunta original.",
+          "Explicar los datos y el procedimiento; consultar la explicación tras responder.",
+          "Resolver la variante de reevaluación sin mostrar antes la respuesta."
+        ],
+        "originalQuestionRef": "/lessons/5/question",
+        "originalAnswerRef": "/lessons/5/correct"
+      },
+      "reassessment": {
+        "id": "reevaluacion-costos-v1",
+        "synthetic": true,
+        "question": "Se mantienen exactamente 30 unidades durante 2 días a $20 por unidad y día. ¿Cuál es su costo de almacenamiento?",
+        "options": [
+          "$600",
+          "$60",
+          "$1.200"
+        ],
+        "correctIndex": 2,
+        "explanation": "30 × 2 × 20 = 1.200. El costo de adquisición es un componente adicional.",
+        "grading": "seleccion_unica",
+        "passRule": {
+          "correctAnswersRequired": 1,
+          "questions": 1
+        },
+        "observationCriterion": "Multiplicar unidades, días y tarifa, manteniendo las unidades de medida.",
+        "interpretation": "Comprueba este ejercicio; no acredita dominio, cambio de perfil ni eficacia del refuerzo.",
+        "afterFailure": "mostrar_explicacion_y_programar_otro_intento_identificado_como_repeticion"
+      },
+      "evidenceToRecord": [
+        "activityId",
+        "catalogVersion",
+        "synthetic",
+        "answerIndex",
+        "correct",
+        "attemptNumber",
+        "completedAt"
+      ],
+      "explanationAssessment": "El criterio explicativo es orientativo; no se califica automáticamente texto libre en esta versión."
+    },
+    {
+      "id": "refuerzo-entregas",
+      "type": "microleccion",
+      "title": "La reposición no es instantánea",
+      "topic": "Tiempos de entrega",
+      "availability": "contenido_en_repositorio_no_verificado_en_base",
+      "source": {
+        "file": "content/stockquest.json",
+        "pointer": "/lessons/6",
+        "moduleTitle": "Tiempos de entrega",
+        "lessonTitle": "La reposición no es instantánea"
+      },
+      "selection": "reglas_o_plantilla",
+      "objective": "Ubicar la recepción en el día correcto del simulador.",
+      "profiles": [
+        "Apto",
+        "Bloqueo_Cognitivo",
+        "Exceso_Confianza"
+      ],
+      "difficulty": "introductoria",
+      "estimatedMinutes": {
+        "reading": 5,
+        "guidedPractice": 4,
+        "reassessment": 3,
+        "total": 12,
+        "basis": "estimacion_didactica_no_observacion"
+      },
+      "prerequisites": {
+        "policy": "respetar_desbloqueo_secuencial_existente",
+        "previousLessonRefs": [
+          "refuerzo-inventarios",
+          "refuerzo-recepcion",
+          "refuerzo-almacenamiento",
+          "refuerzo-abastecimiento",
+          "refuerzo-proteccion",
+          "refuerzo-costos"
+        ],
+        "onUnavailable": "marcar_PENDIENTE_PRERREQUISITOS_y_listar_faltantes_sin_omitir_bloqueo"
+      },
+      "practice": {
+        "availability": "actividad_nueva_definida_en_catalogo_no_integrada_en_UI",
+        "instructions": [
+          "Leer la microlección y resolver su pregunta original.",
+          "Explicar los datos y el procedimiento; consultar la explicación tras responder.",
+          "Resolver la variante de reevaluación sin mostrar antes la respuesta."
+        ],
+        "originalQuestionRef": "/lessons/6/question",
+        "originalAnswerRef": "/lessons/6/correct"
+      },
+      "reassessment": {
+        "id": "reevaluacion-entregas-v1",
+        "synthetic": true,
+        "question": "Se realiza un pedido el día 2 con plazo de 3 días. Según las reglas de Stock-Quest, ¿cuándo se recibe?",
+        "options": [
+          "Al inicio del día 5",
+          "Al inicio del día 3",
+          "Al final del día 2"
+        ],
+        "correctIndex": 0,
+        "explanation": "2 + 3 = 5. Se recibe al inicio de ese día, antes de atender su demanda.",
+        "grading": "seleccion_unica",
+        "passRule": {
+          "correctAnswersRequired": 1,
+          "questions": 1
+        },
+        "observationCriterion": "Identificar el día 5 y reconocer que el pedido no corrige faltantes de días anteriores.",
+        "interpretation": "Comprueba este ejercicio; no acredita dominio, cambio de perfil ni eficacia del refuerzo.",
+        "afterFailure": "mostrar_explicacion_y_programar_otro_intento_identificado_como_repeticion"
+      },
+      "evidenceToRecord": [
+        "activityId",
+        "catalogVersion",
+        "synthetic",
+        "answerIndex",
+        "correct",
+        "attemptNumber",
+        "completedAt"
+      ],
+      "explanationAssessment": "El criterio explicativo es orientativo; no se califica automáticamente texto libre en esta versión."
+    },
+    {
+      "id": "refuerzo-logistica",
+      "type": "microleccion",
+      "title": "Cada operación es parte de una cadena",
+      "topic": "Fundamentos de logística",
+      "availability": "contenido_en_repositorio_no_verificado_en_base",
+      "source": {
+        "file": "content/stockquest.json",
+        "pointer": "/lessons/7",
+        "moduleTitle": "Fundamentos de logística",
+        "lessonTitle": "Cada operación es parte de una cadena"
+      },
+      "selection": "reglas_o_plantilla",
+      "objective": "Calcular servicio por unidades y contrastarlo con costos.",
+      "profiles": [
+        "Apto",
+        "Bloqueo_Cognitivo",
+        "Exceso_Confianza"
+      ],
+      "difficulty": "introductoria",
+      "estimatedMinutes": {
+        "reading": 5,
+        "guidedPractice": 4,
+        "reassessment": 3,
+        "total": 12,
+        "basis": "estimacion_didactica_no_observacion"
+      },
+      "prerequisites": {
+        "policy": "respetar_desbloqueo_secuencial_existente",
+        "previousLessonRefs": [
+          "refuerzo-inventarios",
+          "refuerzo-recepcion",
+          "refuerzo-almacenamiento",
+          "refuerzo-abastecimiento",
+          "refuerzo-proteccion",
+          "refuerzo-costos",
+          "refuerzo-entregas"
+        ],
+        "onUnavailable": "marcar_PENDIENTE_PRERREQUISITOS_y_listar_faltantes_sin_omitir_bloqueo"
+      },
+      "practice": {
+        "availability": "actividad_nueva_definida_en_catalogo_no_integrada_en_UI",
+        "instructions": [
+          "Leer la microlección y resolver su pregunta original.",
+          "Explicar los datos y el procedimiento; consultar la explicación tras responder.",
+          "Resolver la variante de reevaluación sin mostrar antes la respuesta."
+        ],
+        "originalQuestionRef": "/lessons/7/question",
+        "originalAnswerRef": "/lessons/7/correct"
+      },
+      "reassessment": {
+        "id": "reevaluacion-logistica-v1",
+        "synthetic": true,
+        "question": "Se atienden 144 de 180 unidades demandadas. ¿Cuál es el nivel de servicio por unidades?",
+        "options": [
+          "90 %",
+          "80 %",
+          "75 %"
+        ],
+        "correctIndex": 1,
+        "explanation": "144 / 180 × 100 = 80 %. Este porcentaje no describe por sí solo los costos.",
+        "grading": "seleccion_unica",
+        "passRule": {
+          "correctAnswersRequired": 1,
+          "questions": 1
+        },
+        "observationCriterion": "Calcular 80 % y reconocer que un indicador aislado no resume toda la operación.",
+        "interpretation": "Comprueba este ejercicio; no acredita dominio, cambio de perfil ni eficacia del refuerzo.",
+        "afterFailure": "mostrar_explicacion_y_programar_otro_intento_identificado_como_repeticion"
+      },
+      "evidenceToRecord": [
+        "activityId",
+        "catalogVersion",
+        "synthetic",
+        "answerIndex",
+        "correct",
+        "attemptNumber",
+        "completedAt"
+      ],
+      "explanationAssessment": "El criterio explicativo es orientativo; no se califica automáticamente texto libre en esta versión."
+    },
+    {
+      "id": "refuerzo-seguridad",
+      "type": "microleccion",
+      "title": "Una operación segura también es eficiente",
+      "topic": "Seguridad y buenas prácticas",
+      "availability": "contenido_en_repositorio_no_verificado_en_base",
+      "source": {
+        "file": "content/stockquest.json",
+        "pointer": "/lessons/8",
+        "moduleTitle": "Seguridad y buenas prácticas",
+        "lessonTitle": "Una operación segura también es eficiente"
+      },
+      "selection": "solo_evidencia_temática_explicita_o_seleccion_manual",
+      "objective": "Priorizar la gestión de una condición insegura en un caso ficticio.",
+      "profiles": [
+        "Apto",
+        "Bloqueo_Cognitivo",
+        "Exceso_Confianza"
+      ],
+      "difficulty": "introductoria",
+      "estimatedMinutes": {
+        "reading": 5,
+        "guidedPractice": 4,
+        "reassessment": 3,
+        "total": 12,
+        "basis": "estimacion_didactica_no_observacion"
+      },
+      "prerequisites": {
+        "policy": "respetar_desbloqueo_secuencial_existente",
+        "previousLessonRefs": [
+          "refuerzo-inventarios",
+          "refuerzo-recepcion",
+          "refuerzo-almacenamiento",
+          "refuerzo-abastecimiento",
+          "refuerzo-proteccion",
+          "refuerzo-costos",
+          "refuerzo-entregas",
+          "refuerzo-logistica"
+        ],
+        "onUnavailable": "marcar_PENDIENTE_PRERREQUISITOS_y_listar_faltantes_sin_omitir_bloqueo"
+      },
+      "practice": {
+        "availability": "actividad_nueva_definida_en_catalogo_no_integrada_en_UI",
+        "instructions": [
+          "Leer la microlección y resolver su pregunta original.",
+          "Explicar los datos y el procedimiento; consultar la explicación tras responder.",
+          "Resolver la variante de reevaluación sin mostrar antes la respuesta."
+        ],
+        "originalQuestionRef": "/lessons/8/question",
+        "originalAnswerRef": "/lessons/8/correct"
+      },
+      "reassessment": {
+        "id": "reevaluacion-seguridad-v1",
+        "synthetic": true,
+        "question": "En un caso simulado, una carga obstruye una salida. ¿Qué decisión sigue la microlección?",
+        "options": [
+          "Continuar hasta terminar el turno",
+          "Moverla con cualquier equipo aunque no exista capacitación",
+          "Reportar y gestionar el despeje seguro según el procedimiento"
+        ],
+        "correctIndex": 2,
+        "explanation": "La microlección prioriza comunicar y gestionar la condición de forma segura.",
+        "grading": "seleccion_unica",
+        "passRule": {
+          "correctAnswersRequired": 1,
+          "questions": 1
+        },
+        "observationCriterion": "Elegir la gestión del riesgo sin proponer maniobras improvisadas.",
+        "interpretation": "Comprueba este ejercicio; no acredita dominio, cambio de perfil ni eficacia del refuerzo.",
+        "afterFailure": "mostrar_explicacion_y_programar_otro_intento_identificado_como_repeticion"
+      },
+      "evidenceToRecord": [
+        "activityId",
+        "catalogVersion",
+        "synthetic",
+        "answerIndex",
+        "correct",
+        "attemptNumber",
+        "completedAt"
+      ],
+      "explanationAssessment": "El criterio explicativo es orientativo; no se califica automáticamente texto libre en esta versión."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "practica-1",
+      "type": "simulacion",
+      "title": "Tu primer turno de bodega",
+      "source": {
+        "file": "content/stockquest.json",
+        "pointer": "/scenarios/0",
+        "catalogueScenarioId": "scenario-first-shift"
+      },
+      "availability": "escenario_en_repositorio_no_verificado_en_base",
+      "difficulty": "inicial",
+      "days": 7,
+      "leadTimeDays": 2,
+      "objective": "Practicar cobertura de demanda y reposición en un caso corto.",
+      "estimatedMinutes": 15,
+      "prerequisites": {
+        "lessonRefs": [
+          "refuerzo-inventarios",
+          "refuerzo-abastecimiento",
+          "refuerzo-entregas"
+        ],
+        "previousScenarioRef": null
+      },
+      "completion": {
+        "rule": "finalizar_todos_los_dias_y_registrar_resultado",
+        "successThreshold": null,
+        "comparison": "Comparar servicio, costos y días con faltantes solo en el mismo escenario y condiciones. Completar no demuestra mejora."
+      },
+      "telemetry": {
+        "serviceRate": "unidades_atendidas/unidades_demandadas",
+        "stockoutDays": "numero_de_dias_con_timeline.lost_mayor_que_cero",
+        "profit": "resultado.profit",
+        "note": "No equiparar unidades perdidas a días con quiebres ni beneficio a costo operativo."
+      },
+      "automaticReclassification": false
+    },
+    {
+      "id": "practica-2",
+      "type": "simulacion",
+      "title": "Demanda en temporada alta",
+      "source": {
+        "file": "content/stockquest.json",
+        "pointer": "/scenarios/1",
+        "catalogueScenarioId": "scenario-demand-peak"
+      },
+      "availability": "escenario_en_repositorio_no_verificado_en_base",
+      "difficulty": "ampliacion",
+      "days": 10,
+      "leadTimeDays": 3,
+      "objective": "Comparar decisiones ante mayor demanda y plazo de entrega.",
+      "estimatedMinutes": 20,
+      "prerequisites": {
+        "lessonRefs": [
+          "refuerzo-abastecimiento",
+          "refuerzo-proteccion",
+          "refuerzo-costos",
+          "refuerzo-entregas"
+        ],
+        "previousScenarioRef": "practica-1"
+      },
+      "completion": {
+        "rule": "finalizar_todos_los_dias_y_registrar_resultado",
+        "successThreshold": null,
+        "comparison": "Comparar servicio, costos y días con faltantes solo en el mismo escenario y condiciones. Completar no demuestra mejora."
+      },
+      "telemetry": {
+        "serviceRate": "unidades_atendidas/unidades_demandadas",
+        "stockoutDays": "numero_de_dias_con_timeline.lost_mayor_que_cero",
+        "profit": "resultado.profit",
+        "note": "No equiparar unidades perdidas a días con quiebres ni beneficio a costo operativo."
+      },
+      "automaticReclassification": false
+    }
+  ],
+  "selectionPolicy": {
+    "kind": "heuristica_pedagogica_sintetica_no_aprendida",
+    "order": [
+      "validar_procedencia_sintetica_y_estado",
+      "evaluar_reglas_en_prioridad_descendente",
+      "deduplicar_actividades",
+      "completar_con_plantilla_del_perfil_hasta_el_limite",
+      "comprobar_prerrequisitos",
+      "aplicar_metodo_del_perfil"
+    ],
+    "maxMicroLessons": 3,
+    "maxScenarios": 1,
+    "tieBreak": "orden_del_catalogo",
+    "prerequisiteBudget": "Los prerrequisitos faltantes se listan por separado; no se declaran satisfechos ni se ejecutan saltos de la ruta.",
+    "missingIndicatorPolicy": "No evaluar la regla si falta su indicador; no sustituirlo por cero.",
+    "overlappingRules": "Se permite más de una regla. Se agregan sus referencias por prioridad y se corta al límite; las restantes quedan como recomendaciones diferidas."
+  },
+  "selectionRules": [
+    {
+      "id": "conceptos",
+      "priority": 30,
+      "profiles": [
+        "Apto",
+        "Bloqueo_Cognitivo",
+        "Exceso_Confianza"
+      ],
+      "when": {
+        "field": "tasa_acierto_conceptual",
+        "operator": "lt",
+        "value": 0.6
+      },
+      "lessonRefs": [
+        "refuerzo-inventarios"
+      ],
+      "rationale": "Repaso general ante acierto bajo en el fixture.",
+      "thresholdBasis": "0.6 es una convención para la demostración, no un umbral validado."
+    },
+    {
+      "id": "faltantes",
+      "priority": 20,
+      "profiles": [
+        "Apto",
+        "Bloqueo_Cognitivo",
+        "Exceso_Confianza"
+      ],
+      "when": {
+        "field": "quiebres_stock_generados",
+        "operator": "gt",
+        "value": 0
+      },
+      "lessonRefs": [
+        "refuerzo-entregas",
+        "refuerzo-abastecimiento"
+      ],
+      "rationale": "Practicar anticipación y punto de pedido cuando hubo días con demanda no atendida.",
+      "thresholdBasis": "Cualquier quiebre activa práctica; no prueba una causa ni redefine la clase."
+    },
+    {
+      "id": "almacenamiento-costoso",
+      "priority": 10,
+      "profiles": [
+        "Apto",
+        "Bloqueo_Cognitivo",
+        "Exceso_Confianza"
+      ],
+      "when": {
+        "field": "sobrecosto_almacenamiento",
+        "operator": "gt",
+        "value": 0
+      },
+      "lessonRefs": [
+        "refuerzo-costos",
+        "refuerzo-proteccion"
+      ],
+      "rationale": "Revisar el componente de almacenamiento sin afirmar que todo costo positivo es un error.",
+      "thresholdBasis": "Regla exploratoria para fixtures; no comparar costos absolutos entre escenarios."
+    }
+  ],
+  "profileTemplates": [
+    {
+      "profile": "Bloqueo_Cognitivo",
+      "goal": "Practicar el razonamiento paso a paso antes de repetir una decisión.",
+      "defaultLessonRefs": [
+        "refuerzo-inventarios",
+        "refuerzo-entregas",
+        "refuerzo-abastecimiento"
+      ],
+      "scenarioRef": "practica-1",
+      "method": [
+        "Descomponer datos y pregunta.",
+        "Resolver el ejemplo con ayuda explícita.",
+        "Resolver la variante sin ayuda.",
+        "Realizar una práctica y registrar resultados sin exigir responder más rápido."
+      ],
+      "planStatus": "PROPUESTA_PEDAGOGICA_SINTETICA"
+    },
+    {
+      "profile": "Exceso_Confianza",
+      "goal": "Comprobar supuestos y anticipar consecuencias antes de confirmar.",
+      "defaultLessonRefs": [
+        "refuerzo-abastecimiento",
+        "refuerzo-costos",
+        "refuerzo-proteccion"
+      ],
+      "scenarioRef": "practica-1",
+      "method": [
+        "Registrar una predicción del resultado.",
+        "Comprobar demanda, plazo, pedidos pendientes y costos.",
+        "Justificar la decisión antes de ejecutarla.",
+        "Contrastar predicción y resultado sin inventar una mejora."
+      ],
+      "planStatus": "PROPUESTA_PEDAGOGICA_SINTETICA"
+    },
+    {
+      "profile": "Apto",
+      "goal": "Consolidar conceptos y explorar un escenario de mayor dificultad.",
+      "defaultLessonRefs": [
+        "refuerzo-logistica"
+      ],
+      "scenarioRef": "practica-2",
+      "method": [
+        "Resolver una variante de consolidación.",
+        "Comprobar los prerrequisitos del escenario.",
+        "Comparar decisiones y resultados en el mismo escenario."
+      ],
+      "planStatus": "PROPUESTA_PEDAGOGICA_SINTETICA"
+    }
+  ],
+  "outcomePolicy": {
+    "synthetic": true,
+    "recordBaselineAndFollowupSeparately": true,
+    "automaticProfileChange": false,
+    "prohibit": "No generar una mejora predeterminada ni presentarla como eficacia observada. Un resultado de seguimiento simulado debe conservar su procedencia y parámetros.",
+    "review": "La revisión docente puede representarse con un rol simulado. No declarar aprobación real ni modificar el requiresTeacherReview del informe original."
+  },
+  "integration": {
+    "ids": "Los IDs refuerzo-* y practica-* son propios de este catálogo, no IDs JDBC.",
+    "resolveLessons": "Resolver por enlace explícito a módulo/lección; la carga actual crea IDs en la base. Ante ausencia o coincidencia ambigua, bloquear la actividad.",
+    "resolveScenarios": "El script de carga no conserva el ID del JSON: resolver mediante un mapeo explícito y comprobar parámetros, no asumir equivalencia de IDs.",
+    "answerVisibility": "correctIndex y explanation son material interno de evaluación. No incluirlos en el DTO del aprendiz antes de responder.",
+    "pending": [
+      "Mapeo a IDs operativos para una futura interfaz; el plan actual usa referencias al catálogo sintético",
+      "Interfaz de ejecución de actividades",
+      "Registro sintético de respuestas y seguimiento"
+    ]
+  }
+}

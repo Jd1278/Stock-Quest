@@ -30,6 +30,7 @@ export default function Layout() {
             ["/perfil", "Mi perfil", UserRound],
           ]
         : [
+            ["/agentes", "Laboratorio de agentes", LayoutDashboard],
             ["/contenido", "Contenido pedagógico", BookOpen],
             ["/escenarios", "Escenarios", Gamepad2],
             ["/perfil", "Mi perfil", UserRound],

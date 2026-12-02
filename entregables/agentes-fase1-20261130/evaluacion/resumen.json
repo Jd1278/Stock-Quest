@@ -1,0 +1,11 @@
+{
+"weka":"3.8.6",
+"java":"21.0.11",
+"min_hoja":2,
+"macro_f1_validacion":0.994565960380087,
+"macro_f1_test":0.9939917694171164,
+"exactitud_test":0.9940485431868757,
+"tasa_falso_aviso_apto":0.004900459418070444,
+"filas_test":19323,
+"predicciones_identicas_tras_recarga":19323
+}

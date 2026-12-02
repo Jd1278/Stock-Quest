@@ -21,6 +21,12 @@ export function controller(port: ServicePort): Record<string, RequestHandler> {
     await forward(service, req, res, `/api/admin/${resource}/${id(req.params.id)}`);
   };
   return {
+    agentSessions: async (req, res) => forward("learning", req, res, "/internal/admin/agents/sessions"),
+    agentCreate: async (req, res) => forward("learning", req, res, "/internal/admin/agents/sessions", z.object({ seed: z.enum(["Apto", "Bloqueo_Cognitivo", "Exceso_Confianza"]), requestId: z.string().uuid() }).strict().parse(req.body)),
+    agentSession: async (req, res) => forward("learning", req, res, `/internal/admin/agents/sessions/${id(req.params.id)}`),
+    agentAnswer: async (req, res) => forward("learning", req, res, `/internal/admin/agents/sessions/${id(req.params.id)}/answers`, z.object({ planId: z.string().uuid(), activityId: z.string().min(1).max(100), answer: z.number().int().min(0).max(2), requestId: z.string().uuid() }).strict().parse(req.body)),
+    agentDecision: async (req, res) => forward("learning", req, res, `/internal/admin/agents/sessions/${id(req.params.id)}/decisions`, z.object({ planId: z.string().uuid(), activityId: z.string().min(1).max(100), day: z.number().int().min(0).max(9), quantity: z.number().int().min(0).max(250), requestId: z.string().uuid() }).strict().parse(req.body)),
+    agentReevaluate: async (req, res) => forward("learning", req, res, `/internal/admin/agents/sessions/${id(req.params.id)}/reevaluations`, z.object({ indicators: z.record(z.union([z.number().finite(), z.string().max(100)])).refine(x => Object.keys(x).length === 15), requestId: z.string().uuid() }).strict().parse(req.body)),
     register: people(() => "/api/auth/register", v.registration), login: people(() => "/api/auth/login", v.login),
     logout: people(() => "/api/auth/logout"), me: people(() => "/api/auth/me"), profile: people(() => "/api/users/me", v.profile),
     team: people(() => "/api/reports"), employeeReport: people(req => `/api/reports/${id(req.params.id)}`),

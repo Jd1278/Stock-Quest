@@ -1,0 +1,23 @@
+@relation stockquest_agentes_test
+
+@attribute user_id string
+@attribute nivel_experiencia_previa {Principiante,Intermedio,Avanzado}
+@attribute horas_capacitacion_teorica numeric
+@attribute modulos_completados numeric
+@attribute puntaje_evaluacion_teorica numeric
+@attribute intentos_quiz numeric
+@attribute tiempo_lectura_contenido_seg numeric
+@attribute tasa_acierto_conceptual numeric
+@attribute simulacion_id string
+@attribute tiempo_decision_critica_seg numeric
+@attribute variacion_stock_seguridad_pct numeric
+@attribute frecuencia_consulta_pistas numeric
+@attribute cambios_orden_antes_confirmar numeric
+@attribute costo_operativo_resultante numeric
+@attribute quiebres_stock_generados numeric
+@attribute sobrecosto_almacenamiento numeric
+@attribute nivel_riesgo_asumido {Bajo,Medio,Alto}
+@attribute clase_perfil_aprendiz {Apto,Bloqueo_Cognitivo,Exceso_Confianza}
+
+@data
+u_bdd640fb_03760,Avanzado,12.4,6,150,3,816,0.5,sim_bdd640fb_073760,722.65,-53.12,7,8,7643.6,3,21.2,Bajo,?

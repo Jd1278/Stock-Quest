@@ -1970,6 +1970,218 @@
         },
         "x-source": "gateway/src/Infrastructure/routes.ts"
       }
+    },
+    "/admin/agents/sessions": {
+      "get": {
+        "operationId": "get__admin_agents_sessions",
+        "tags": [
+          "laboratorio-sintetico"
+        ],
+        "description": "Sesiones sintéticas privadas del gestor: informes, actividades y seguimiento.",
+        "x-owner": "aprendizaje-evaluacion",
+        "x-roles": [
+          "GESTOR_PEDAGOGICO"
+        ],
+        "x-requirements": [],
+        "x-source": "gateway/src/Infrastructure/routes.ts",
+        "responses": {
+          "200": {
+            "description": "Resultado del laboratorio"
+          },
+          "401": {
+            "description": "Identidad requerida"
+          },
+          "403": {
+            "description": "Rol no autorizado"
+          },
+          "409": {
+            "description": "Conflicto de ejecución"
+          }
+        }
+      },
+      "post": {
+        "operationId": "post__admin_agents_sessions",
+        "tags": [
+          "laboratorio-sintetico"
+        ],
+        "description": "Sesiones sintéticas privadas del gestor: informes, actividades y seguimiento.",
+        "x-owner": "aprendizaje-evaluacion",
+        "x-roles": [
+          "GESTOR_PEDAGOGICO"
+        ],
+        "x-requirements": [],
+        "x-source": "gateway/src/Infrastructure/routes.ts",
+        "responses": {
+          "200": {
+            "description": "Resultado del laboratorio"
+          },
+          "401": {
+            "description": "Identidad requerida"
+          },
+          "403": {
+            "description": "Rol no autorizado"
+          },
+          "409": {
+            "description": "Conflicto de ejecución"
+          }
+        }
+      }
+    },
+    "/admin/agents/sessions/{id}": {
+      "get": {
+        "operationId": "get__admin_agents_sessions__id_",
+        "tags": [
+          "laboratorio-sintetico"
+        ],
+        "description": "Sesiones sintéticas privadas del gestor: informes, actividades y seguimiento.",
+        "x-owner": "aprendizaje-evaluacion",
+        "x-roles": [
+          "GESTOR_PEDAGOGICO"
+        ],
+        "x-requirements": [],
+        "x-source": "gateway/src/Infrastructure/routes.ts",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado del laboratorio"
+          },
+          "401": {
+            "description": "Identidad requerida"
+          },
+          "403": {
+            "description": "Rol no autorizado"
+          },
+          "409": {
+            "description": "Conflicto de ejecución"
+          }
+        }
+      }
+    },
+    "/admin/agents/sessions/{id}/answers": {
+      "post": {
+        "operationId": "post__admin_agents_sessions__id__answers",
+        "tags": [
+          "laboratorio-sintetico"
+        ],
+        "description": "Sesiones sintéticas privadas del gestor: informes, actividades y seguimiento.",
+        "x-owner": "aprendizaje-evaluacion",
+        "x-roles": [
+          "GESTOR_PEDAGOGICO"
+        ],
+        "x-requirements": [],
+        "x-source": "gateway/src/Infrastructure/routes.ts",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado del laboratorio"
+          },
+          "401": {
+            "description": "Identidad requerida"
+          },
+          "403": {
+            "description": "Rol no autorizado"
+          },
+          "409": {
+            "description": "Conflicto de ejecución"
+          }
+        }
+      }
+    },
+    "/admin/agents/sessions/{id}/decisions": {
+      "post": {
+        "operationId": "post__admin_agents_sessions__id__decisions",
+        "tags": [
+          "laboratorio-sintetico"
+        ],
+        "description": "Sesiones sintéticas privadas del gestor: informes, actividades y seguimiento.",
+        "x-owner": "aprendizaje-evaluacion",
+        "x-roles": [
+          "GESTOR_PEDAGOGICO"
+        ],
+        "x-requirements": [],
+        "x-source": "gateway/src/Infrastructure/routes.ts",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado del laboratorio"
+          },
+          "401": {
+            "description": "Identidad requerida"
+          },
+          "403": {
+            "description": "Rol no autorizado"
+          },
+          "409": {
+            "description": "Conflicto de ejecución"
+          }
+        }
+      }
+    },
+    "/admin/agents/sessions/{id}/reevaluations": {
+      "post": {
+        "operationId": "post__admin_agents_sessions__id__reevaluations",
+        "tags": [
+          "laboratorio-sintetico"
+        ],
+        "description": "Sesiones sintéticas privadas del gestor: informes, actividades y seguimiento.",
+        "x-owner": "aprendizaje-evaluacion",
+        "x-roles": [
+          "GESTOR_PEDAGOGICO"
+        ],
+        "x-requirements": [],
+        "x-source": "gateway/src/Infrastructure/routes.ts",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resultado del laboratorio"
+          },
+          "401": {
+            "description": "Identidad requerida"
+          },
+          "403": {
+            "description": "Rol no autorizado"
+          },
+          "409": {
+            "description": "Conflicto de ejecución"
+          }
+        }
+      }
     }
   },
   "components": {

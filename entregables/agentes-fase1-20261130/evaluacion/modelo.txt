@@ -1,0 +1,261 @@
+FilteredClassifier using weka.classifiers.trees.J48 -A -C 0.25 -M 2 on data filtered through weka.filters.MultiFilter -F "weka.filters.unsupervised.attribute.Remove -R 1,9" -F "weka.filters.unsupervised.attribute.NumericCleaner -min 0.0 -min-default NaN -max 100.0 -max-default NaN -closeto 0.0 -closeto-default 0.0 -closeto-tolerance 1.0E-6 -R 4 -decimals -1" -F "weka.filters.unsupervised.attribute.NumericCleaner -min 3.0 -min-default NaN -max 1200.0 -max-default NaN -closeto 0.0 -closeto-default 0.0 -closeto-tolerance 1.0E-6 -R 8 -decimals -1" -F "weka.filters.unsupervised.attribute.NumericCleaner -min -80.0 -min-default NaN -max 180.0 -max-default NaN -closeto 0.0 -closeto-default 0.0 -closeto-tolerance 1.0E-6 -R 9 -decimals -1" -F "weka.filters.unsupervised.attribute.NumericCleaner -min 0.0 -min-default NaN -max 1.7976931348623157E308 -max-default NaN -closeto 0.0 -closeto-default 0.0 -closeto-tolerance 1.0E-6 -R 12 -decimals -1" -F "weka.filters.unsupervised.attribute.ReplaceMissingValues " -S 355060256
+
+Filtered Header
+@relation 'stockquest_agentes_train-weka.filters.unsupervised.attribute.Remove-R1,9-weka.filters.unsupervised.attribute.NumericCleaner-min0.0-min-defaultNaN-max100.0-max-defaultNaN-closeto0.0-closeto-default0.0-closeto-tolerance1.0E-6-R4-decimals-1-weka.filters.unsupervised.attribute.NumericCleaner-min3.0-min-defaultNaN-max1200.0-max-defaultNaN-closeto0.0-closeto-default0.0-closeto-tolerance1.0E-6-R8-decimals-1-weka.filters.unsupervised.attribute.NumericCleaner-min-80.0-min-defaultNaN-max180.0-max-defaultNaN-closeto0.0-closeto-default0.0-closeto-tolerance1.0E-6-R9-decimals-1-weka.filters.unsupervised.attribute.NumericCleaner-min0.0-min-defaultNaN-max1.7976931348623157E308-max-defaultNaN-closeto0.0-closeto-default0.0-closeto-tolerance1.0E-6-R12-decimals-1-weka.filters.unsupervised.attribute.ReplaceMissingValues-weka.filters.MultiFilter-Fweka.filters.unsupervised.attribute.Remove -R 1,9-Fweka.filters.unsupervised.attribute.NumericCleaner -min 0.0 -min-default NaN -max 100.0 -max-default NaN -closeto 0.0 -closeto-default 0.0 -closeto-tolerance 1.0E-6 -R 4 -decimals -1-Fweka.filters.unsupervised.attribute.NumericCleaner -min 3.0 -min-default NaN -max 1200.0 -max-default NaN -closeto 0.0 -closeto-default 0.0 -closeto-tolerance 1.0E-6 -R 8 -decimals -1-Fweka.filters.unsupervised.attribute.NumericCleaner -min -80.0 -min-default NaN -max 180.0 -max-default NaN -closeto 0.0 -closeto-default 0.0 -closeto-tolerance 1.0E-6 -R 9 -decimals -1-Fweka.filters.unsupervised.attribute.NumericCleaner -min 0.0 -min-default NaN -max 1.7976931348623157E308 -max-default NaN -closeto 0.0 -closeto-default 0.0 -closeto-tolerance 1.0E-6 -R 12 -decimals -1-Fweka.filters.unsupervised.attribute.ReplaceMissingValues-S355060256'
+
+@attribute nivel_experiencia_previa {Principiante,Intermedio,Avanzado}
+@attribute horas_capacitacion_teorica numeric
+@attribute modulos_completados numeric
+@attribute puntaje_evaluacion_teorica numeric
+@attribute intentos_quiz numeric
+@attribute tiempo_lectura_contenido_seg numeric
+@attribute tasa_acierto_conceptual numeric
+@attribute tiempo_decision_critica_seg numeric
+@attribute variacion_stock_seguridad_pct numeric
+@attribute frecuencia_consulta_pistas numeric
+@attribute cambios_orden_antes_confirmar numeric
+@attribute costo_operativo_resultante numeric
+@attribute quiebres_stock_generados numeric
+@attribute sobrecosto_almacenamiento numeric
+@attribute nivel_riesgo_asumido {Bajo,Medio,Alto}
+@attribute clase_perfil_aprendiz {Apto,Bloqueo_Cognitivo,Exceso_Confianza}
+
+@data
+
+
+Classifier Model
+J48 pruned tree
+------------------
+
+tiempo_decision_critica_seg <= 28.47
+|   quiebres_stock_generados <= 0
+|   |   costo_operativo_resultante <= 6722.6
+|   |   |   frecuencia_consulta_pistas <= 0: Exceso_Confianza (334.0/2.0)
+|   |   |   frecuencia_consulta_pistas > 0
+|   |   |   |   tiempo_decision_critica_seg <= 22.38: Exceso_Confianza (23.0/1.0)
+|   |   |   |   tiempo_decision_critica_seg > 22.38: Apto (12.0/2.0)
+|   |   costo_operativo_resultante > 6722.6
+|   |   |   tiempo_decision_critica_seg <= 16.35
+|   |   |   |   nivel_riesgo_asumido = Bajo: Apto (16.0/1.0)
+|   |   |   |   nivel_riesgo_asumido = Medio
+|   |   |   |   |   variacion_stock_seguridad_pct <= -7.18: Exceso_Confianza (18.0)
+|   |   |   |   |   variacion_stock_seguridad_pct > -7.18
+|   |   |   |   |   |   tiempo_decision_critica_seg <= 10.42: Exceso_Confianza (2.0)
+|   |   |   |   |   |   tiempo_decision_critica_seg > 10.42: Apto (9.0/1.0)
+|   |   |   |   nivel_riesgo_asumido = Alto: Exceso_Confianza (42.0/1.0)
+|   |   |   tiempo_decision_critica_seg > 16.35
+|   |   |   |   variacion_stock_seguridad_pct <= -25.42
+|   |   |   |   |   puntaje_evaluacion_teorica <= 75
+|   |   |   |   |   |   nivel_riesgo_asumido = Bajo: Apto (3.0)
+|   |   |   |   |   |   nivel_riesgo_asumido = Medio: Exceso_Confianza (4.0/1.0)
+|   |   |   |   |   |   nivel_riesgo_asumido = Alto: Exceso_Confianza (12.0)
+|   |   |   |   |   puntaje_evaluacion_teorica > 75: Apto (6.0)
+|   |   |   |   variacion_stock_seguridad_pct > -25.42
+|   |   |   |   |   nivel_riesgo_asumido = Bajo: Apto (489.0)
+|   |   |   |   |   nivel_riesgo_asumido = Medio
+|   |   |   |   |   |   costo_operativo_resultante <= 6890.6
+|   |   |   |   |   |   |   sobrecosto_almacenamiento <= 17.2: Exceso_Confianza (3.0)
+|   |   |   |   |   |   |   sobrecosto_almacenamiento > 17.2
+|   |   |   |   |   |   |   |   frecuencia_consulta_pistas <= 0
+|   |   |   |   |   |   |   |   |   cambios_orden_antes_confirmar <= 0: Exceso_Confianza (2.0)
+|   |   |   |   |   |   |   |   |   cambios_orden_antes_confirmar > 0: Apto (5.0)
+|   |   |   |   |   |   |   |   frecuencia_consulta_pistas > 0: Apto (19.0)
+|   |   |   |   |   |   costo_operativo_resultante > 6890.6: Apto (268.0)
+|   |   |   |   |   nivel_riesgo_asumido = Alto
+|   |   |   |   |   |   frecuencia_consulta_pistas <= 0
+|   |   |   |   |   |   |   tiempo_decision_critica_seg <= 21.37: Exceso_Confianza (7.0)
+|   |   |   |   |   |   |   tiempo_decision_critica_seg > 21.37: Apto (6.0/1.0)
+|   |   |   |   |   |   frecuencia_consulta_pistas > 0: Apto (32.0/1.0)
+|   quiebres_stock_generados > 0: Exceso_Confianza (12850.0)
+tiempo_decision_critica_seg > 28.47
+|   tiempo_decision_critica_seg <= 139.93
+|   |   quiebres_stock_generados <= 0
+|   |   |   variacion_stock_seguridad_pct <= 45.85
+|   |   |   |   frecuencia_consulta_pistas <= 4
+|   |   |   |   |   cambios_orden_antes_confirmar <= 4
+|   |   |   |   |   |   costo_operativo_resultante <= 6465
+|   |   |   |   |   |   |   frecuencia_consulta_pistas <= 2
+|   |   |   |   |   |   |   |   sobrecosto_almacenamiento <= 30.4: Exceso_Confianza (20.0)
+|   |   |   |   |   |   |   |   sobrecosto_almacenamiento > 30.4
+|   |   |   |   |   |   |   |   |   horas_capacitacion_teorica <= 2.12: Exceso_Confianza (2.0)
+|   |   |   |   |   |   |   |   |   horas_capacitacion_teorica > 2.12: Apto (5.0)
+|   |   |   |   |   |   |   frecuencia_consulta_pistas > 2: Bloqueo_Cognitivo (2.0)
+|   |   |   |   |   |   costo_operativo_resultante > 6465
+|   |   |   |   |   |   |   variacion_stock_seguridad_pct <= -35.2
+|   |   |   |   |   |   |   |   nivel_riesgo_asumido = Bajo: Apto (13.0)
+|   |   |   |   |   |   |   |   nivel_riesgo_asumido = Medio: Apto (6.0/1.0)
+|   |   |   |   |   |   |   |   nivel_riesgo_asumido = Alto: Exceso_Confianza (6.0)
+|   |   |   |   |   |   |   variacion_stock_seguridad_pct > -35.2
+|   |   |   |   |   |   |   |   sobrecosto_almacenamiento <= 44.4
+|   |   |   |   |   |   |   |   |   frecuencia_consulta_pistas <= 3: Apto (25710.0/23.0)
+|   |   |   |   |   |   |   |   |   frecuencia_consulta_pistas > 3
+|   |   |   |   |   |   |   |   |   |   tiempo_decision_critica_seg <= 106.16: Apto (347.0)
+|   |   |   |   |   |   |   |   |   |   tiempo_decision_critica_seg > 106.16
+|   |   |   |   |   |   |   |   |   |   |   cambios_orden_antes_confirmar <= 2
+|   |   |   |   |   |   |   |   |   |   |   |   sobrecosto_almacenamiento <= 29.2: Apto (51.0)
+|   |   |   |   |   |   |   |   |   |   |   |   sobrecosto_almacenamiento > 29.2: Bloqueo_Cognitivo (5.0/1.0)
+|   |   |   |   |   |   |   |   |   |   |   cambios_orden_antes_confirmar > 2
+|   |   |   |   |   |   |   |   |   |   |   |   puntaje_evaluacion_teorica <= 75: Bloqueo_Cognitivo (15.0/1.0)
+|   |   |   |   |   |   |   |   |   |   |   |   puntaje_evaluacion_teorica > 75: Apto (3.0)
+|   |   |   |   |   |   |   |   sobrecosto_almacenamiento > 44.4
+|   |   |   |   |   |   |   |   |   frecuencia_consulta_pistas <= 2
+|   |   |   |   |   |   |   |   |   |   puntaje_evaluacion_teorica <= 65
+|   |   |   |   |   |   |   |   |   |   |   variacion_stock_seguridad_pct <= 41.07
+|   |   |   |   |   |   |   |   |   |   |   |   tasa_acierto_conceptual <= 0.4: Bloqueo_Cognitivo (2.0)
+|   |   |   |   |   |   |   |   |   |   |   |   tasa_acierto_conceptual > 0.4: Apto (32.0/1.0)
+|   |   |   |   |   |   |   |   |   |   |   variacion_stock_seguridad_pct > 41.07: Bloqueo_Cognitivo (3.0)
+|   |   |   |   |   |   |   |   |   |   puntaje_evaluacion_teorica > 65: Apto (175.0)
+|   |   |   |   |   |   |   |   |   frecuencia_consulta_pistas > 2
+|   |   |   |   |   |   |   |   |   |   cambios_orden_antes_confirmar <= 2
+|   |   |   |   |   |   |   |   |   |   |   tasa_acierto_conceptual <= 0.6
+|   |   |   |   |   |   |   |   |   |   |   |   tiempo_decision_critica_seg <= 110.67: Apto (3.0/1.0)
+|   |   |   |   |   |   |   |   |   |   |   |   tiempo_decision_critica_seg > 110.67: Bloqueo_Cognitivo (5.0)
+|   |   |   |   |   |   |   |   |   |   |   tasa_acierto_conceptual > 0.6: Apto (13.0)
+|   |   |   |   |   |   |   |   |   |   cambios_orden_antes_confirmar > 2
+|   |   |   |   |   |   |   |   |   |   |   tiempo_decision_critica_seg <= 63.53: Apto (2.0)
+|   |   |   |   |   |   |   |   |   |   |   tiempo_decision_critica_seg > 63.53: Bloqueo_Cognitivo (17.0)
+|   |   |   |   |   cambios_orden_antes_confirmar > 4
+|   |   |   |   |   |   frecuencia_consulta_pistas <= 2
+|   |   |   |   |   |   |   sobrecosto_almacenamiento <= 46.4
+|   |   |   |   |   |   |   |   tasa_acierto_conceptual <= 0.55
+|   |   |   |   |   |   |   |   |   cambios_orden_antes_confirmar <= 5: Apto (10.0/1.0)
+|   |   |   |   |   |   |   |   |   cambios_orden_antes_confirmar > 5: Bloqueo_Cognitivo (5.0/1.0)
+|   |   |   |   |   |   |   |   tasa_acierto_conceptual > 0.55: Apto (128.0/1.0)
+|   |   |   |   |   |   |   sobrecosto_almacenamiento > 46.4: Bloqueo_Cognitivo (11.0)
+|   |   |   |   |   |   frecuencia_consulta_pistas > 2
+|   |   |   |   |   |   |   tiempo_decision_critica_seg <= 75.12
+|   |   |   |   |   |   |   |   puntaje_evaluacion_teorica <= 70: Bloqueo_Cognitivo (3.0)
+|   |   |   |   |   |   |   |   puntaje_evaluacion_teorica > 70: Apto (4.0)
+|   |   |   |   |   |   |   tiempo_decision_critica_seg > 75.12: Bloqueo_Cognitivo (72.0/2.0)
+|   |   |   |   frecuencia_consulta_pistas > 4
+|   |   |   |   |   tiempo_decision_critica_seg <= 79.74
+|   |   |   |   |   |   cambios_orden_antes_confirmar <= 3: Apto (69.0)
+|   |   |   |   |   |   cambios_orden_antes_confirmar > 3
+|   |   |   |   |   |   |   costo_operativo_resultante <= 7379.8: Bloqueo_Cognitivo (7.0)
+|   |   |   |   |   |   |   costo_operativo_resultante > 7379.8: Apto (2.0)
+|   |   |   |   |   tiempo_decision_critica_seg > 79.74
+|   |   |   |   |   |   cambios_orden_antes_confirmar <= 1
+|   |   |   |   |   |   |   sobrecosto_almacenamiento <= 42
+|   |   |   |   |   |   |   |   tasa_acierto_conceptual <= 0.5: Bloqueo_Cognitivo (4.0)
+|   |   |   |   |   |   |   |   tasa_acierto_conceptual > 0.5
+|   |   |   |   |   |   |   |   |   cambios_orden_antes_confirmar <= 0: Apto (12.0)
+|   |   |   |   |   |   |   |   |   cambios_orden_antes_confirmar > 0
+|   |   |   |   |   |   |   |   |   |   variacion_stock_seguridad_pct <= 15.26: Apto (11.0)
+|   |   |   |   |   |   |   |   |   |   variacion_stock_seguridad_pct > 15.26
+|   |   |   |   |   |   |   |   |   |   |   costo_operativo_resultante <= 7146.6: Bloqueo_Cognitivo (4.0)
+|   |   |   |   |   |   |   |   |   |   |   costo_operativo_resultante > 7146.6: Apto (5.0/1.0)
+|   |   |   |   |   |   |   sobrecosto_almacenamiento > 42: Bloqueo_Cognitivo (8.0)
+|   |   |   |   |   |   cambios_orden_antes_confirmar > 1
+|   |   |   |   |   |   |   tiempo_decision_critica_seg <= 87.12
+|   |   |   |   |   |   |   |   cambios_orden_antes_confirmar <= 3: Apto (3.0)
+|   |   |   |   |   |   |   |   cambios_orden_antes_confirmar > 3: Bloqueo_Cognitivo (10.0)
+|   |   |   |   |   |   |   tiempo_decision_critica_seg > 87.12: Bloqueo_Cognitivo (280.0/2.0)
+|   |   |   variacion_stock_seguridad_pct > 45.85
+|   |   |   |   tiempo_decision_critica_seg <= 81.83
+|   |   |   |   |   frecuencia_consulta_pistas <= 3
+|   |   |   |   |   |   variacion_stock_seguridad_pct <= 65.84: Apto (62.0)
+|   |   |   |   |   |   variacion_stock_seguridad_pct > 65.84: Bloqueo_Cognitivo (7.0)
+|   |   |   |   |   frecuencia_consulta_pistas > 3: Bloqueo_Cognitivo (25.0/1.0)
+|   |   |   |   tiempo_decision_critica_seg > 81.83
+|   |   |   |   |   frecuencia_consulta_pistas <= 1
+|   |   |   |   |   |   cambios_orden_antes_confirmar <= 2
+|   |   |   |   |   |   |   variacion_stock_seguridad_pct <= 55.51: Apto (15.0)
+|   |   |   |   |   |   |   variacion_stock_seguridad_pct > 55.51: Bloqueo_Cognitivo (3.0/1.0)
+|   |   |   |   |   |   cambios_orden_antes_confirmar > 2: Bloqueo_Cognitivo (17.0/1.0)
+|   |   |   |   |   frecuencia_consulta_pistas > 1: Bloqueo_Cognitivo (646.0/3.0)
+|   |   quiebres_stock_generados > 0
+|   |   |   frecuencia_consulta_pistas <= 1
+|   |   |   |   variacion_stock_seguridad_pct <= 8.16: Exceso_Confianza (1202.0/9.0)
+|   |   |   |   variacion_stock_seguridad_pct > 8.16
+|   |   |   |   |   variacion_stock_seguridad_pct <= 33.61
+|   |   |   |   |   |   costo_operativo_resultante <= 7628: Exceso_Confianza (16.0/2.0)
+|   |   |   |   |   |   costo_operativo_resultante > 7628: Apto (7.0)
+|   |   |   |   |   variacion_stock_seguridad_pct > 33.61: Bloqueo_Cognitivo (7.0)
+|   |   |   frecuencia_consulta_pistas > 1
+|   |   |   |   cambios_orden_antes_confirmar <= 1
+|   |   |   |   |   variacion_stock_seguridad_pct <= -31.34: Exceso_Confianza (5.0)
+|   |   |   |   |   variacion_stock_seguridad_pct > -31.34
+|   |   |   |   |   |   tiempo_decision_critica_seg <= 103.27
+|   |   |   |   |   |   |   sobrecosto_almacenamiento <= 24.8: Apto (4.0)
+|   |   |   |   |   |   |   sobrecosto_almacenamiento > 24.8: Bloqueo_Cognitivo (3.0)
+|   |   |   |   |   |   tiempo_decision_critica_seg > 103.27: Bloqueo_Cognitivo (19.0)
+|   |   |   |   cambios_orden_antes_confirmar > 1: Bloqueo_Cognitivo (492.0/1.0)
+|   tiempo_decision_critica_seg > 139.93
+|   |   frecuencia_consulta_pistas <= 2
+|   |   |   cambios_orden_antes_confirmar <= 2
+|   |   |   |   quiebres_stock_generados <= 0
+|   |   |   |   |   variacion_stock_seguridad_pct <= 52.08
+|   |   |   |   |   |   sobrecosto_almacenamiento <= 42.8
+|   |   |   |   |   |   |   tiempo_decision_critica_seg <= 244.53: Apto (965.0/4.0)
+|   |   |   |   |   |   |   tiempo_decision_critica_seg > 244.53
+|   |   |   |   |   |   |   |   frecuencia_consulta_pistas <= 1: Apto (36.0/1.0)
+|   |   |   |   |   |   |   |   frecuencia_consulta_pistas > 1
+|   |   |   |   |   |   |   |   |   tasa_acierto_conceptual <= 0.6: Bloqueo_Cognitivo (11.0)
+|   |   |   |   |   |   |   |   |   tasa_acierto_conceptual > 0.6
+|   |   |   |   |   |   |   |   |   |   cambios_orden_antes_confirmar <= 1: Apto (5.0)
+|   |   |   |   |   |   |   |   |   |   cambios_orden_antes_confirmar > 1: Bloqueo_Cognitivo (2.0)
+|   |   |   |   |   |   sobrecosto_almacenamiento > 42.8
+|   |   |   |   |   |   |   tiempo_decision_critica_seg <= 228.95
+|   |   |   |   |   |   |   |   cambios_orden_antes_confirmar <= 1: Apto (10.0/1.0)
+|   |   |   |   |   |   |   |   cambios_orden_antes_confirmar > 1: Bloqueo_Cognitivo (4.0/1.0)
+|   |   |   |   |   |   |   tiempo_decision_critica_seg > 228.95: Bloqueo_Cognitivo (18.0)
+|   |   |   |   |   variacion_stock_seguridad_pct > 52.08
+|   |   |   |   |   |   tiempo_decision_critica_seg <= 148.43: Apto (3.0/1.0)
+|   |   |   |   |   |   tiempo_decision_critica_seg > 148.43: Bloqueo_Cognitivo (57.0)
+|   |   |   |   quiebres_stock_generados > 0: Bloqueo_Cognitivo (42.0/1.0)
+|   |   |   cambios_orden_antes_confirmar > 2
+|   |   |   |   tiempo_decision_critica_seg <= 192.17
+|   |   |   |   |   sobrecosto_almacenamiento <= 24.4
+|   |   |   |   |   |   quiebres_stock_generados <= 0
+|   |   |   |   |   |   |   variacion_stock_seguridad_pct <= 37.63
+|   |   |   |   |   |   |   |   intentos_quiz <= 4
+|   |   |   |   |   |   |   |   |   cambios_orden_antes_confirmar <= 5: Apto (77.0/1.0)
+|   |   |   |   |   |   |   |   |   cambios_orden_antes_confirmar > 5: Bloqueo_Cognitivo (3.0/1.0)
+|   |   |   |   |   |   |   |   intentos_quiz > 4: Bloqueo_Cognitivo (3.0/1.0)
+|   |   |   |   |   |   |   variacion_stock_seguridad_pct > 37.63: Bloqueo_Cognitivo (6.0)
+|   |   |   |   |   |   quiebres_stock_generados > 0: Bloqueo_Cognitivo (14.0)
+|   |   |   |   |   sobrecosto_almacenamiento > 24.4
+|   |   |   |   |   |   puntaje_evaluacion_teorica <= 72.901899: Bloqueo_Cognitivo (129.0/2.0)
+|   |   |   |   |   |   puntaje_evaluacion_teorica > 72.901899
+|   |   |   |   |   |   |   cambios_orden_antes_confirmar <= 4
+|   |   |   |   |   |   |   |   variacion_stock_seguridad_pct <= 30.6: Apto (14.0)
+|   |   |   |   |   |   |   |   variacion_stock_seguridad_pct > 30.6: Bloqueo_Cognitivo (7.0/1.0)
+|   |   |   |   |   |   |   cambios_orden_antes_confirmar > 4: Bloqueo_Cognitivo (16.0)
+|   |   |   |   tiempo_decision_critica_seg > 192.17
+|   |   |   |   |   puntaje_evaluacion_teorica <= 75: Bloqueo_Cognitivo (744.0/4.0)
+|   |   |   |   |   puntaje_evaluacion_teorica > 75
+|   |   |   |   |   |   cambios_orden_antes_confirmar <= 3
+|   |   |   |   |   |   |   tasa_acierto_conceptual <= 0.8
+|   |   |   |   |   |   |   |   puntaje_evaluacion_teorica <= 85: Bloqueo_Cognitivo (17.0/1.0)
+|   |   |   |   |   |   |   |   puntaje_evaluacion_teorica > 85
+|   |   |   |   |   |   |   |   |   tiempo_decision_critica_seg <= 291.48: Apto (4.0)
+|   |   |   |   |   |   |   |   |   tiempo_decision_critica_seg > 291.48: Bloqueo_Cognitivo (2.0)
+|   |   |   |   |   |   |   tasa_acierto_conceptual > 0.8: Apto (5.0)
+|   |   |   |   |   |   cambios_orden_antes_confirmar > 3: Bloqueo_Cognitivo (59.0/1.0)
+|   |   frecuencia_consulta_pistas > 2
+|   |   |   cambios_orden_antes_confirmar <= 1
+|   |   |   |   frecuencia_consulta_pistas <= 4
+|   |   |   |   |   variacion_stock_seguridad_pct <= 26.93
+|   |   |   |   |   |   quiebres_stock_generados <= 0
+|   |   |   |   |   |   |   tiempo_decision_critica_seg <= 257.66
+|   |   |   |   |   |   |   |   sobrecosto_almacenamiento <= 26.8: Apto (50.0)
+|   |   |   |   |   |   |   |   sobrecosto_almacenamiento > 26.8
+|   |   |   |   |   |   |   |   |   puntaje_evaluacion_teorica <= 65: Bloqueo_Cognitivo (5.0/1.0)
+|   |   |   |   |   |   |   |   |   puntaje_evaluacion_teorica > 65: Apto (8.0/1.0)
+|   |   |   |   |   |   |   tiempo_decision_critica_seg > 257.66: Bloqueo_Cognitivo (12.0/2.0)
+|   |   |   |   |   |   quiebres_stock_generados > 0: Bloqueo_Cognitivo (8.0)
+|   |   |   |   |   variacion_stock_seguridad_pct > 26.93: Bloqueo_Cognitivo (91.0/3.0)
+|   |   |   |   frecuencia_consulta_pistas > 4: Bloqueo_Cognitivo (357.0/4.0)
+|   |   |   cambios_orden_antes_confirmar > 1
+|   |   |   |   cambios_orden_antes_confirmar <= 2
+|   |   |   |   |   tasa_acierto_conceptual <= 0.75: Bloqueo_Cognitivo (935.0/6.0)
+|   |   |   |   |   tasa_acierto_conceptual > 0.75
+|   |   |   |   |   |   frecuencia_consulta_pistas <= 4
+|   |   |   |   |   |   |   sobrecosto_almacenamiento <= 31.6: Apto (13.0/2.0)
+|   |   |   |   |   |   |   sobrecosto_almacenamiento > 31.6: Bloqueo_Cognitivo (12.0)
+|   |   |   |   |   |   frecuencia_consulta_pistas > 4: Bloqueo_Cognitivo (42.0)
+|   |   |   |   cambios_orden_antes_confirmar > 2: Bloqueo_Cognitivo (10438.0/6.0)
+
+Number of Leaves  : 	117
+
+Size of the tree : 	229

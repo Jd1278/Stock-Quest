@@ -1,0 +1,142 @@
+{
+  "report" : {
+    "id" : "1cc513cc-8121-47cb-9894-f18790039bec",
+    "userId" : "it-refuerzo-b2eeb9fa-1949-4e19-9aa1-734753a5dd49",
+    "simulationId" : "it-refuerzo-8b3f2911-868a-4928-b28e-e6da3b68a2cf",
+    "modelVersion" : "j48-perfil-sintetico-20261130-v1",
+    "modelSha256" : "5f6571cb218a405e6b3ce4ea0ee634fbd2de043fd115c6723bbf96cf6e755a82",
+    "revision" : 2,
+    "generatedAt" : 1796130766.547872900,
+    "status" : "CLASIFICADO",
+    "profile" : "Bloqueo_Cognitivo",
+    "scores" : {
+      "Apto" : 6.704338664878843E-4,
+      "Bloqueo_Cognitivo" : 0.999233789866871,
+      "Exceso_Confianza" : 9.577626664112633E-5
+    },
+    "indicators" : {
+      "sobrecosto_almacenamiento" : 21.2,
+      "costo_operativo_resultante" : 7643.6,
+      "quiebres_stock_generados" : 3.0,
+      "tiempo_lectura_contenido_seg" : 816.0,
+      "cambios_orden_antes_confirmar" : 8.0,
+      "intentos_quiz" : 3.0,
+      "horas_capacitacion_teorica" : 12.4,
+      "frecuencia_consulta_pistas" : 7.0,
+      "nivel_riesgo_asumido" : "Bajo",
+      "tiempo_decision_critica_seg" : 722.65,
+      "modulos_completados" : 6.0,
+      "puntaje_evaluacion_teorica" : 75.0,
+      "variacion_stock_seguridad_pct" : -53.12,
+      "tasa_acierto_conceptual" : 0.5,
+      "nivel_experiencia_previa" : "Avanzado"
+    },
+    "missingIndicators" : [ ],
+    "source" : "fixture-sintetico-v1",
+    "requiresTeacherReview" : true,
+    "explanation" : "Perfil estimado para esta sesión por J48. Indicadores adjuntos son observaciones, no una explicación causal. Modelo validado con datos sintéticos; puntuaciones no calibradas. Requiere revisión docente."
+  },
+  "synthetic" : true,
+  "initialPlan" : {
+    "id" : "e82ccf82-6a57-4043-87f3-be0355100e18",
+    "userId" : "it-refuerzo-b2eeb9fa-1949-4e19-9aa1-734753a5dd49",
+    "simulationId" : "it-refuerzo-8b3f2911-868a-4928-b28e-e6da3b68a2cf",
+    "reportId" : "1cc513cc-8121-47cb-9894-f18790039bec",
+    "reportRevision" : 1,
+    "modelVersion" : "j48-perfil-sintetico-20261130-v1",
+    "catalogVersion" : "1.0.1",
+    "catalogSha256" : "a1455e7fc0fcfb3f614b575d807220cfce88e38ac034e013426cbb390d9a001b",
+    "fixtureId" : "synth-22cb0883-806f-4ba0-855f-08f3d7b25975",
+    "synthetic" : true,
+    "generatedAt" : 1796130766.451098600,
+    "status" : "PENDIENTE_INFORMACION",
+    "profile" : null,
+    "goal" : "Esperar indicadores completos del primer agente.",
+    "activities" : [ ],
+    "method" : [ ],
+    "matchedRules" : [ ],
+    "deferredActivities" : [ ],
+    "missingPrerequisites" : [ ],
+    "completedActivities" : [ "refuerzo-costos", "refuerzo-proteccion", "refuerzo-abastecimiento", "practica-1", "practica-2", "refuerzo-recepcion", "refuerzo-seguridad", "refuerzo-inventarios", "refuerzo-entregas", "refuerzo-almacenamiento", "refuerzo-logistica" ],
+    "estimatedMinutes" : 0,
+    "reassessmentPolicy" : "Registrar respuestas y seguimiento sintéticos por separado. No cambiar el perfil ni fabricar una mejora; los tiempos excluyen prerrequisitos y repeticiones.",
+    "provenance" : "Procedencia sintética declarada por productor interno autenticado; fixture synth-22cb0883-806f-4ba0-855f-08f3d7b25975"
+  },
+  "plan" : {
+    "id" : "6260be74-9120-4997-baed-080afd9b58fc",
+    "userId" : "it-refuerzo-b2eeb9fa-1949-4e19-9aa1-734753a5dd49",
+    "simulationId" : "it-refuerzo-8b3f2911-868a-4928-b28e-e6da3b68a2cf",
+    "reportId" : "1cc513cc-8121-47cb-9894-f18790039bec",
+    "reportRevision" : 2,
+    "modelVersion" : "j48-perfil-sintetico-20261130-v1",
+    "catalogVersion" : "1.0.1",
+    "catalogSha256" : "a1455e7fc0fcfb3f614b575d807220cfce88e38ac034e013426cbb390d9a001b",
+    "fixtureId" : "synth-22cb0883-806f-4ba0-855f-08f3d7b25975",
+    "synthetic" : true,
+    "generatedAt" : 1796130766.583651900,
+    "status" : "PROPUESTA_PEDAGOGICA_SINTETICA",
+    "profile" : "Bloqueo_Cognitivo",
+    "goal" : "Practicar el razonamiento paso a paso antes de repetir una decisión.",
+    "activities" : [ {
+      "id" : "refuerzo-inventarios",
+      "type" : "microleccion",
+      "title" : "El inventario tiene una misión",
+      "objective" : "Calcular la demanda que debe cubrirse durante la entrega.",
+      "estimatedMinutes" : 12,
+      "prerequisites" : [ ],
+      "sourcePointer" : "/lessons/0",
+      "reassessment" : {
+        "id" : "reevaluacion-inventarios-v1",
+        "question" : "Una bodega demanda 12 unidades al día y recibe un pedido después de 4 días. Sin protección adicional, ¿cuántas unidades debe cubrir?",
+        "options" : [ "16 unidades", "48 unidades", "36 unidades" ]
+      },
+      "completionCriterion" : "Responder la variante; la corrección se realiza con la solución reservada. No acredita dominio general."
+    }, {
+      "id" : "refuerzo-entregas",
+      "type" : "microleccion",
+      "title" : "La reposición no es instantánea",
+      "objective" : "Ubicar la recepción en el día correcto del simulador.",
+      "estimatedMinutes" : 12,
+      "prerequisites" : [ "refuerzo-inventarios", "refuerzo-recepcion", "refuerzo-almacenamiento", "refuerzo-abastecimiento", "refuerzo-proteccion", "refuerzo-costos" ],
+      "sourcePointer" : "/lessons/6",
+      "reassessment" : {
+        "id" : "reevaluacion-entregas-v1",
+        "question" : "Se realiza un pedido el día 2 con plazo de 3 días. Según las reglas de Stock-Quest, ¿cuándo se recibe?",
+        "options" : [ "Al inicio del día 5", "Al inicio del día 3", "Al final del día 2" ]
+      },
+      "completionCriterion" : "Responder la variante; la corrección se realiza con la solución reservada. No acredita dominio general."
+    }, {
+      "id" : "refuerzo-abastecimiento",
+      "type" : "microleccion",
+      "title" : "Pedir a tiempo cambia el resultado",
+      "objective" : "Distinguir el punto de pedido del tamaño del pedido.",
+      "estimatedMinutes" : 12,
+      "prerequisites" : [ "refuerzo-inventarios", "refuerzo-recepcion", "refuerzo-almacenamiento" ],
+      "sourcePointer" : "/lessons/3",
+      "reassessment" : {
+        "id" : "reevaluacion-abastecimiento-v1",
+        "question" : "La demanda es de 18 unidades/día, el plazo de 3 días y la protección de 12 unidades. ¿Cuál es el punto de pedido sencillo?",
+        "options" : [ "66 unidades", "54 unidades", "30 unidades" ]
+      },
+      "completionCriterion" : "Responder la variante; la corrección se realiza con la solución reservada. No acredita dominio general."
+    }, {
+      "id" : "practica-1",
+      "type" : "simulacion",
+      "title" : "Tu primer turno de bodega",
+      "objective" : "Practicar cobertura de demanda y reposición en un caso corto.",
+      "estimatedMinutes" : 15,
+      "prerequisites" : [ "refuerzo-inventarios", "refuerzo-abastecimiento", "refuerzo-entregas" ],
+      "sourcePointer" : "/scenarios/0",
+      "reassessment" : null,
+      "completionCriterion" : "Finalizar todos los días y registrar el resultado sintético. Comparar solo condiciones equivalentes; completar no demuestra mejora."
+    } ],
+    "method" : [ "Descomponer datos y pregunta.", "Resolver el ejemplo con ayuda explícita.", "Resolver la variante sin ayuda.", "Realizar una práctica y registrar resultados sin exigir responder más rápido." ],
+    "matchedRules" : [ "conceptos", "faltantes", "almacenamiento-costoso" ],
+    "deferredActivities" : [ "refuerzo-costos", "refuerzo-proteccion" ],
+    "missingPrerequisites" : [ ],
+    "completedActivities" : [ "refuerzo-costos", "refuerzo-proteccion", "refuerzo-abastecimiento", "practica-1", "practica-2", "refuerzo-recepcion", "refuerzo-seguridad", "refuerzo-inventarios", "refuerzo-entregas", "refuerzo-almacenamiento", "refuerzo-logistica" ],
+    "estimatedMinutes" : 51,
+    "reassessmentPolicy" : "Registrar respuestas y seguimiento sintéticos por separado. No cambiar el perfil ni fabricar una mejora; los tiempos excluyen prerrequisitos y repeticiones.",
+    "provenance" : "Procedencia sintética declarada por productor interno autenticado; fixture synth-22cb0883-806f-4ba0-855f-08f3d7b25975"
+  }
+}

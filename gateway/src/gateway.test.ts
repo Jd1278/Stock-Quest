@@ -14,6 +14,13 @@ const spec = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../contracts
 const operations = Object.entries(spec.paths).flatMap(([route, methods]: [string, any]) => Object.entries(methods).map(([method, op]: [string, any]) => ({ route, method, ...op })));
 const registration = { name: "Fixture", document: "fixture", email: "test@example.test", company: "Test", password: "password-fixture" };
 function bodyFor(route: string) {
+  if (route.startsWith("/admin/agents/")) {
+    const ids = { requestId: "a264df61-dd18-420e-b326-70dd94ed2aa1", planId: "b264df61-dd18-420e-b326-70dd94ed2aa1", activityId: "refuerzo-inventarios" };
+    if (route.endsWith("/answers")) return { ...ids, answer: 0 };
+    if (route.endsWith("/decisions")) return { ...ids, day: 0, quantity: 0 };
+    if (route.endsWith("/reevaluations")) return { requestId: ids.requestId, indicators: Object.fromEntries(Array.from({ length: 15 }, (_, i) => [String(i), 0])) };
+    return { seed: "Apto", requestId: ids.requestId };
+  }
   if (route === "/auth/register" || route === "/users") return registration;
   if (route === "/auth/login") return { email: registration.email, password: registration.password };
   if (route.endsWith("/members")) return { userId: "other" };
@@ -50,7 +57,7 @@ describe("Compatibilidad HTTP sin persistencia legacy", () => {
     }
     const owner = { "personas-capacitacion": "people", "aprendizaje-evaluacion": "learning", "simulacion-logistica": "simulation" }[op["x-owner"] as string];
     const last = call.mock.calls.at(-1)!;
-    expect(last.slice(0, 3)).toEqual([owner, op.method.toUpperCase(), route]);
+    expect(last.slice(0, 3)).toEqual([owner, op.method.toUpperCase(), op.route.startsWith("/admin/agents/") ? route.replace("/api/", "/internal/") : route]);
   });
   test("requiere identidad antes de llegar al negocio", async () => {
     const { app, call } = setup(); expect((await request(app).get("/api/modules")).status).toBe(401); expect(call).not.toHaveBeenCalled();

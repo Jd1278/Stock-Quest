@@ -60,6 +60,20 @@ Las pruebas SQL y cambios de usuarios de fase 5A no se trasladan al esquema de a
 
 Antes de habilitar escrituras Java puede mantenerse LEARNING_BACKEND=legacy. Después del cambio, volver a legacy exige conciliación revisada de los datos creados; no es un rollback automático por variable. No se borran tablas existentes.
 
+## Agente analista de perfiles
+
+El componente `perfiles` usa J48/Weka para analizar sesiones finalizadas, guardar informes y publicar revisiones para un futuro consumidor interno. El evento actual no aporta los 15 indicadores: genera `DATOS_INSUFICIENTES`; el enriquecimiento interno completo habilita la clasificación. No se infieren indicadores a partir de XP, beneficio o score de simulación.
+
+Consultar [contrato, rutas protegidas, variables pendientes y pruebas](../../contracts/perfiles-aprendiz-v1.md). La migración V3 crea informes y eventos; el modelo validado con datos sintéticos se empaqueta con el servicio. La captura automática de indicadores y el panel docente siguen pendientes.
+
+Para verificar con PostgreSQL aislado en Docker, ejecutar `scripts/test-learning-docker.ps1` desde la raíz. [Guía y resultado](../../docs/AGENTE-ENTORNO-DOCKER-20261130.md): 36 pruebas unitarias y 25 de integración aprobadas, incluyendo concurrencia y rollback del agente.
+
+## Segundo agente: refuerzo sintético
+
+La capacidad `refuerzo` consume los informes del primer agente para sesiones registradas como fixtures sintéticos. Genera planes versionados con objetivos, actividades del catálogo, método por perfil y prerrequisitos; no cambia clasificaciones ni inventa mejoras. Las rutas internas `POST/GET /internal/reinforcement-plans/{simulationId}` requieren credencial de servicio. La migración V4 conserva contextos, planes y cursor transaccional.
+
+Consultar [contrato y demostración del segundo agente](../../contracts/refuerzo-sintetico-v1.md). Las pruebas Docker cubren también el flujo HTTP real con consumidor automático, concurrencia y rollback.
+
 ## Proyecciones de progreso, AG-05
 
 El snapshot completo ProgresoActualizado se publica con LEARNING_PROGRESS_ENABLED=true, LEARNING_PROGRESS_TARGET apuntando al endpoint interno de personas y LEARNING_PROGRESS_TOKEN coincidente con PEOPLE_SERVICE_TOKEN. Las tablas Flyway V2 conservan snapshots, versiones, outbox y reconciliación. El destino no es el gateway. El supervisor local ya configura este flujo. Véase [implementación y resultados](../../docs/AG05-PROYECCIONES-20261021.md).

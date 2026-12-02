@@ -1,0 +1,43 @@
+{
+  "seed": "stockquest-agentes-20261130-v1",
+  "source_sha256": "457e0362c575fec15de87804a63aa814e40e360a0d826884db24c80cd093dd7c",
+  "deduplicated": 3333,
+  "invalid_score_text_to_missing": 1111,
+  "partitions": {
+    "train": {
+      "rows": 58001,
+      "users": 3000,
+      "classes": {
+        "Apto": 28761,
+        "Bloqueo_Cognitivo": 14692,
+        "Exceso_Confianza": 14548
+      },
+      "sha256": "299d7fe6d0e54d7d2c345f36d543760783c63d7009147f3c3af5fe4579d21485"
+    },
+    "validation": {
+      "rows": 19343,
+      "users": 1000,
+      "classes": {
+        "Apto": 9558,
+        "Bloqueo_Cognitivo": 4924,
+        "Exceso_Confianza": 4861
+      },
+      "sha256": "10718d2bcde07baec27300f19161748abcdd25ac52d82671c3c35eb64616bb05"
+    },
+    "test": {
+      "rows": 19323,
+      "users": 1000,
+      "classes": {
+        "Apto": 9795,
+        "Bloqueo_Cognitivo": 4788,
+        "Exceso_Confianza": 4740
+      },
+      "sha256": "398d6546f3852e6c6b422c61362c4ababb5805bee215c7f7eefd925941487d88"
+    }
+  },
+  "overlap": {
+    "users": 0,
+    "simulations": 0,
+    "rows": 0
+  }
+}

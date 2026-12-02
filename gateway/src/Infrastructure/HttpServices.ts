@@ -8,7 +8,7 @@ export class HttpServices implements ServicePort {
     const validPath = service === "people"
       ? /^\/api\/(auth|users|groups|reports)(\/|$)/.test(path)
       : service === "learning"
-        ? /^\/(api\/(modules|lessons|challenges|progress|admin)(\/|$)|internal\/admin\/modules$)/.test(path)
+        ? /^\/(api\/(modules|lessons|challenges|progress|admin)(\/|$)|internal\/admin\/modules$|internal\/admin\/agents\/sessions(?:\/[A-Za-z0-9-]+(?:\/(?:answers|decisions|reevaluations))?)?$)/.test(path)
         : /^\/(api\/(simulations|admin\/scenarios)(\/|$)|internal\/admin\/scenarios$)/.test(path);
     if (!validPath || /[?#\\]/.test(path) || /%2f|%5c|(?:^|\/)\.{1,2}(?:\/|$)/i.test(path)) throw new AppError(400, "Ruta de servicio inválida.");
     const endpoint = {

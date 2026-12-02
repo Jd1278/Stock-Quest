@@ -1,0 +1,19 @@
+name: stockquest-learning-test
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: stockquest_test_learning
+      POSTGRES_USER: stockquest_test
+      POSTGRES_PASSWORD: ${SQ_DOCKER_TEST_PASSWORD:?Use scripts/test-learning-docker.ps1}
+    ports:
+      - "127.0.0.1:55432:5432"
+    # Base efímera y exclusiva; al detener el contenedor se descartan los datos.
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stockquest_test -d stockquest_test_learning"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: "no"

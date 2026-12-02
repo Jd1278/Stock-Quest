@@ -14,6 +14,7 @@ import { Loading } from "./components/ui";
 import { homeFor } from "./components/RoleGate";
 import type { Role } from "./types";
 import "./styles.css";
+const Agents = lazy(() => import("./pages/AgentsPage"));
 const Learning = lazy(() => import("./pages/LearningPage")),
   Lesson = lazy(() => import("./pages/LessonPage")),
   Simulation = lazy(() => import("./pages/SimulationPage")),
@@ -94,6 +95,14 @@ function App() {
               }
             />
             <Route path="/perfil" element={<Profile />} />
+            <Route
+              path="/agentes"
+              element={
+                <Guard allow={["GESTOR_PEDAGOGICO"]}>
+                  <Agents />
+                </Guard>
+              }
+            />
             <Route
               path="/equipo"
               element={
